@@ -1278,18 +1278,6 @@ UIView *UIKitCorePrivateFloatingBarRenderingHost(UIView *control) {
   return nil;
 }
 
-@protocol UIKitCorePrivateTextPreview <NSObject>
-- (instancetype)initWithTextLayoutManager:(NSTextLayoutManager *)manager range:(NSTextRange *)range unifyRects:(BOOL)unify;
-@property(nonatomic, readonly) UIImage *image;
-@end
-
-UIImage *UIKitCorePrivateTextPreviewImage(NSTextLayoutManager *manager, NSTextRange *range) {
-  // _UITextLayoutPreviewRenderer
-  Class renderer = UIKitCorePrivateClassFromBase64(@"X1VJVGV4dExheW91dFByZXZpZXdSZW5kZXJlcg==");
-  id<UIKitCorePrivateTextPreview> allocated = [renderer alloc];
-  return [allocated initWithTextLayoutManager:manager range:range unifyRects:NO].image;
-}
-
 @protocol UIKitCorePrivateLivePreviewOptions <UIKitCorePrivateLivePreview>
 @property(nonatomic) BOOL matchesPosition;
 @property(nonatomic) BOOL matchesTransform;

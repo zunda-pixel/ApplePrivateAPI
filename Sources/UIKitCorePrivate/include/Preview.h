@@ -2,9 +2,6 @@
 
 NS_ASSUME_NONNULL_BEGIN
 
-UIKIT_EXTERN UIImage * _Nullable UIKitCorePrivateTextPreviewImage(NSTextLayoutManager *manager, NSTextRange *range)
-    NS_SWIFT_NAME(textPreviewImage(manager:range:)) API_AVAILABLE(ios(15.0));
-
 @protocol UIKitCorePrivateLivePreview <NSObject>
 @property(nonatomic, weak, nullable) CALayer *sourceLayer;
 @end
