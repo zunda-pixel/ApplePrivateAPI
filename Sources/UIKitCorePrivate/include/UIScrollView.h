@@ -16,9 +16,6 @@ NS_ASSUME_NONNULL_BEGIN
 animationAdjustsForContentOffsetDelta:(BOOL)adjustsForContentOffsetDelta
                 animation:(nullable CAAnimation *)animation;
 
-/// 自前のアニメーションでスクロールしている途中か。
-@property (nonatomic, readonly) BOOL _isAnimatingScroll;
-
 @end
 
 NS_ASSUME_NONNULL_END
