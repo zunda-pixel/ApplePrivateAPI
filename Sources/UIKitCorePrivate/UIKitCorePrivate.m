@@ -1285,7 +1285,7 @@ UIView *UIKitCorePrivateFloatingBarRenderingHost(UIView *control) {
 
 UIImage *UIKitCorePrivateTextPreviewImage(NSTextLayoutManager *manager, NSTextRange *range) {
   // _UITextLayoutPreviewRenderer
-  Class renderer = UIKitCorePrivateClassFromBase64(@"$(printf _UITextLayoutPreviewRenderer | base64)");
+  Class renderer = UIKitCorePrivateClassFromBase64(@"X1VJVGV4dExheW91dFByZXZpZXdSZW5kZXJlcg==");
   id<UIKitCorePrivateTextPreview> allocated = [renderer alloc];
   return [allocated initWithTextLayoutManager:manager range:range unifyRects:NO].image;
 }
@@ -1298,7 +1298,7 @@ UIImage *UIKitCorePrivateTextPreviewImage(NSTextLayoutManager *manager, NSTextRa
 
 CALayer<UIKitCorePrivateLivePreview> *UIKitCorePrivateLivePreviewCreate(CALayer *source) {
   // CAPortalLayer
-  Class portal = UIKitCorePrivateClassFromBase64(@"$(printf CAPortalLayer | base64)");
+  Class portal = UIKitCorePrivateClassFromBase64(@"Q0FQb3J0YWxMYXllcg==");
   CALayer<UIKitCorePrivateLivePreviewOptions> *layer = [portal new];
   layer.matchesPosition = NO;
   layer.matchesTransform = NO;
