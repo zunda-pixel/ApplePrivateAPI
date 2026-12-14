@@ -1277,3 +1277,20 @@ UIView *UIKitCorePrivateFloatingBarRenderingHost(UIView *control) {
   }
   return nil;
 }
+
+@protocol UIKitCorePrivateLivePreviewOptions <UIKitCorePrivateLivePreview>
+@property(nonatomic) BOOL matchesPosition;
+@property(nonatomic) BOOL matchesTransform;
+@property(nonatomic) BOOL matchesOpacity;
+@end
+
+CALayer<UIKitCorePrivateLivePreview> *UIKitCorePrivateLivePreviewCreate(CALayer *source) {
+  // CAPortalLayer
+  Class portal = UIKitCorePrivateClassFromBase64(@"Q0FQb3J0YWxMYXllcg==");
+  CALayer<UIKitCorePrivateLivePreviewOptions> *layer = [portal new];
+  layer.matchesPosition = NO;
+  layer.matchesTransform = NO;
+  layer.matchesOpacity = NO;
+  layer.sourceLayer = source;
+  return layer;
+}
