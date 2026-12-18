@@ -5,6 +5,9 @@
 
 NS_ASSUME_NONNULL_BEGIN
 
+UIKIT_EXTERN CGFloat UIKitCorePrivateChatBalloonMaximumWidth(CGFloat transcriptWidth, UIEdgeInsets margins)
+  NS_SWIFT_UI_ACTOR NS_SWIFT_NAME(chatBalloonMaximumWidth(transcriptWidth:margins:));
+
 UIKIT_EXTERN UIView * _Nullable UIKitCorePrivateChatBalloonCreate(void)
   NS_SWIFT_NAME(makeChatBalloon());
 
