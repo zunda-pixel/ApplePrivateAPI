@@ -148,6 +148,25 @@ static Class UIKitCorePrivateChatKitClassFromBase64(NSString *base64Name) {
   return UIKitCorePrivateClassFromBase64(base64Name);
 }
 
+@protocol UIKitCorePrivateTranscriptMetrics <NSObject>
++ (instancetype)sharedBehaviors;
+- (CGFloat)balloonMaxWidthForTranscriptWidth:(CGFloat)width
+                               marginInsets:(UIEdgeInsets)margins
+                    shouldShowPluginButtons:(BOOL)plugins
+                   shouldShowCharacterCount:(BOOL)characterCount
+                      shouldCoverSendButton:(BOOL)cover;
+@end
+
+CGFloat UIKitCorePrivateChatBalloonMaximumWidth(CGFloat transcriptWidth, UIEdgeInsets margins) {
+  // CKUIBehavior
+  Class<UIKitCorePrivateTranscriptMetrics> metrics = (id)UIKitCorePrivateChatKitClassFromBase64(@"Q0tVSUJlaGF2aW9y");
+  return [[metrics sharedBehaviors] balloonMaxWidthForTranscriptWidth:transcriptWidth
+                                                        marginInsets:margins
+                                             shouldShowPluginButtons:YES
+                                            shouldShowCharacterCount:NO
+                                               shouldCoverSendButton:NO];
+}
+
 UIView *UIKitCorePrivateChatBalloonCreate(void) {
   // CKColoredBalloonView
   Class balloonClass = UIKitCorePrivateChatKitClassFromBase64(@"Q0tDb2xvcmVkQmFsbG9vblZpZXc=");
