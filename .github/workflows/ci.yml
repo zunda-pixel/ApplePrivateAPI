@@ -17,8 +17,22 @@ jobs:
       - name: Build
         run: |
           xcodebuild build \
-            -scheme UIKitCorePrivate-Package \
+            -scheme ApplePrivateAPI-Package \
             -destination 'generic/platform=iOS Simulator' \
+            -skipPackagePluginValidation
+  build-macos:
+    name: macOS build
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - run: xcodebuild -version
+      - name: Build
+        run: |
+          xcodebuild build \
+            -scheme AppKitPrivate \
+            -destination 'generic/platform=macOS' \
             -skipPackagePluginValidation
   lint:
     name: Swift format lint
