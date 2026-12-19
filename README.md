@@ -49,7 +49,7 @@ viewController.navigationItem._bottomPalette = palette
 import AppKit
 import AppKitPrivate
 
-let toolbarView = (toolbarViewClass() as! NSView.Type).init(frame: frame)
+let toolbarView = (toolbarViewClass()! as! NSView.Type).init(frame: frame)
 ```
 
 See [`Sources/Example`](Sources/Example) for more examples (SwiftUI previews).
