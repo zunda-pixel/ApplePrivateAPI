@@ -8,16 +8,16 @@ NS_ASSUME_NONNULL_BEGIN
 
 /// The view AppKit draws a toolbar in, the one a window's title bar hosts. It is an `NSView` subclass that is
 /// created with `init(frame:)` and shows the `NSToolbar` it is given.
-Class AppKitPrivateToolbarViewClass(void) NS_SWIFT_NAME(toolbarViewClass());
+Class _Nullable AppKitPrivateToolbarViewClass(void) NS_SWIFT_NAME(toolbarViewClass());
 
 /// The tab bar AppKit shows for the tabs of a window. It is an `NSView` subclass.
-Class AppKitPrivateTabBarClass(void) NS_SWIFT_NAME(tabBarClass());
+Class _Nullable AppKitPrivateTabBarClass(void) NS_SWIFT_NAME(tabBarClass());
 
 /// The view the tab bar draws the track behind its tab buttons with. It is an `NSView` subclass.
-Class AppKitPrivateTabBarTrackInversionViewClass(void) NS_SWIFT_NAME(tabBarTrackInversionViewClass());
+Class _Nullable AppKitPrivateTabBarTrackInversionViewClass(void) NS_SWIFT_NAME(tabBarTrackInversionViewClass());
 
 /// The model object of one tab in the tab bar. It is an `NSObject` subclass.
-Class AppKitPrivateTabBarItemClass(void) NS_SWIFT_NAME(tabBarItemClass());
+Class _Nullable AppKitPrivateTabBarItemClass(void) NS_SWIFT_NAME(tabBarItemClass());
 
 NS_ASSUME_NONNULL_END
 
