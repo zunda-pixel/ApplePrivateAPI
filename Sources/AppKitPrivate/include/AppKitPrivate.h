@@ -19,6 +19,11 @@ Class _Nullable AppKitPrivateTabBarTrackInversionViewClass(void) NS_SWIFT_NAME(t
 /// The model object of one tab in the tab bar. It is an `NSObject` subclass.
 Class _Nullable AppKitPrivateTabBarItemClass(void) NS_SWIFT_NAME(tabBarItemClass());
 
+@interface NSView (AppKitPrivateLiveResize)
+- (void)_startLiveResizeAsTopLevel NS_SWIFT_NAME(startLiveResizeAsTopLevel());
+- (void)_endLiveResizeAsTopLevel NS_SWIFT_NAME(endLiveResizeAsTopLevel());
+@end
+
 NS_ASSUME_NONNULL_END
 
 #endif
