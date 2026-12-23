@@ -24,6 +24,11 @@ Class _Nullable AppKitPrivateTabBarItemClass(void) NS_SWIFT_NAME(tabBarItemClass
 - (void)_endLiveResizeAsTopLevel NS_SWIFT_NAME(endLiveResizeAsTopLevel());
 @end
 
+@interface NSScrollView (AppKitPrivateRefreshLayout)
+- (CGFloat)_floatingHeaderHeightForRefreshControlLayout
+    NS_SWIFT_NAME(floatingHeaderHeightForRefreshControlLayout()) API_AVAILABLE(macos(27.0));
+@end
+
 NS_ASSUME_NONNULL_END
 
 #endif
