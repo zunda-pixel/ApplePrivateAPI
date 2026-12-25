@@ -14,6 +14,10 @@ let package = Package(
       targets: ["AppKitPrivate"]
     ),
     .library(
+      name: "AVFoundationPrivate",
+      targets: ["AVFoundationPrivate"]
+    ),
+    .library(
       name: "Example",
       targets: ["Example"]
     ),
@@ -24,6 +28,9 @@ let package = Package(
     ),
     .target(
       name: "AppKitPrivate"
+    ),
+    .target(
+      name: "AVFoundationPrivate"
     ),
     .target(
       name: "Example",
