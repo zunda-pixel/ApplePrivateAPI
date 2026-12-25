@@ -30,6 +30,7 @@ targets: [
     dependencies: [
       .product(name: "UIKitCorePrivate", package: "ApplePrivateAPI", condition: .when(platforms: [.iOS])),
       .product(name: "AppKitPrivate", package: "ApplePrivateAPI", condition: .when(platforms: [.macOS])),
+      .product(name: "AVFoundationPrivate", package: "ApplePrivateAPI"),
     ]
   ),
 ]
