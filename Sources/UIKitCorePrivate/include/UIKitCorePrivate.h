@@ -10,6 +10,7 @@
 #import "UIControl.h"
 #import "UIButton.h"
 #import "UIPopoverPresentationController.h"
+#import "UISheetPresentationController.h"
 #import "ChatBalloon.h"
 #import "ChatTapbackPicker.h"
 #import "UIContextMenuInteraction.h"
