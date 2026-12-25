@@ -6,6 +6,7 @@ Swift Package that exposes private declarations of Apple frameworks, so they can
 | --- | --- | --- |
 | `UIKitCorePrivate` | iOS | UIKit (UIKitCore) and ChatKit, such as the navigation bar palette |
 | `AppKitPrivate` | macOS | AppKit, such as the classes of the toolbar view and the window tab bar |
+| `AVFoundationPrivate` | iOS, macOS | AVFoundation, such as the minimum resolution of an HLS stream |
 
 > [!WARNING]
 > These are private APIs. They may change or disappear in any OS release, and apps using them may be rejected from the App Store.
@@ -29,6 +30,7 @@ targets: [
     dependencies: [
       .product(name: "UIKitCorePrivate", package: "ApplePrivateAPI", condition: .when(platforms: [.iOS])),
       .product(name: "AppKitPrivate", package: "ApplePrivateAPI", condition: .when(platforms: [.macOS])),
+      .product(name: "AVFoundationPrivate", package: "ApplePrivateAPI"),
     ]
   ),
 ]

@@ -34,6 +34,10 @@ jobs:
             -scheme AppKitPrivate \
             -destination 'generic/platform=macOS' \
             -skipPackagePluginValidation
+          xcodebuild build \
+            -scheme AVFoundationPrivate \
+            -destination 'generic/platform=macOS' \
+            -skipPackagePluginValidation
   lint:
     name: Swift format lint
     runs-on: ubuntu-26.04-arm
