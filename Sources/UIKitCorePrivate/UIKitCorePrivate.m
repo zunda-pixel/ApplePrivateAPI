@@ -1313,3 +1313,12 @@ CALayer<UIKitCorePrivateLivePreview> *UIKitCorePrivateLivePreviewCreate(CALayer 
   layer.sourceLayer = source;
   return layer;
 }
+
+#import <QuickLook/QuickLook.h>
+
+id<UIKitCorePrivateSwipeDownTracker> UIKitCorePrivateSwipeDownTrackerCreate(void) {
+  // Refers to a public class, so that QuickLook is linked and loaded.
+  (void)QLPreviewController.class;
+  // QLSwipeDownTracker
+  return [UIKitCorePrivateClassFromBase64(@"UUxTd2lwZURvd25UcmFja2Vy") new];
+}

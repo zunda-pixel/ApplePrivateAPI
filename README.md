@@ -4,7 +4,7 @@ Swift Package that exposes private declarations of Apple frameworks, so they can
 
 | Module | Platform | What it exposes |
 | --- | --- | --- |
-| `UIKitCorePrivate` | iOS | UIKit (UIKitCore) and ChatKit, such as the navigation bar palette |
+| `UIKitCorePrivate` | iOS | UIKit (UIKitCore), ChatKit and QuickLook, such as the navigation bar palette |
 | `AppKitPrivate` | macOS | AppKit, such as the classes of the toolbar view and the window tab bar |
 | `AVFoundationPrivate` | iOS, macOS | AVFoundation, such as the minimum resolution of an HLS stream |
 

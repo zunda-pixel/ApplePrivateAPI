@@ -17,3 +17,5 @@
 #import "UIViewController.h"
 #import "UIFloatingSearchBar.h"
 #import "Preview.h"
+#import "SwipeDownTracker.h"
+#import "UIBlurEffect.h"
