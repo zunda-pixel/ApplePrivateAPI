@@ -18,6 +18,10 @@ let package = Package(
       targets: ["AVFoundationPrivate"]
     ),
     .library(
+      name: "WebKitPrivate",
+      targets: ["WebKitPrivate"]
+    ),
+    .library(
       name: "Example",
       targets: ["Example"]
     ),
@@ -31,6 +35,9 @@ let package = Package(
     ),
     .target(
       name: "AVFoundationPrivate"
+    ),
+    .target(
+      name: "WebKitPrivate"
     ),
     .target(
       name: "Example",
