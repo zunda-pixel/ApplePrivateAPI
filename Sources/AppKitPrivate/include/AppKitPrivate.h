@@ -24,6 +24,12 @@ Class _Nullable AppKitPrivateTabBarItemClass(void) NS_SWIFT_NAME(tabBarItemClass
 - (void)_endLiveResizeAsTopLevel NS_SWIFT_NAME(endLiveResizeAsTopLevel());
 @end
 
+/// `layoutSubtreeIfNeeded` schedules an update of the window even when nothing needs layout, so code that runs on
+/// every pass of the run loop has to ask first.
+@interface NSWindow (AppKitPrivateLayout)
+@property (readonly) BOOL _viewsNeedLayout NS_SWIFT_NAME(viewsNeedLayout);
+@end
+
 @interface NSScrollView (AppKitPrivateRefreshLayout)
 - (CGFloat)_floatingHeaderHeightForRefreshControlLayout
     NS_SWIFT_NAME(floatingHeaderHeightForRefreshControlLayout()) API_AVAILABLE(macos(27.0));
