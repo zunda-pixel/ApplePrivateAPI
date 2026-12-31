@@ -44,8 +44,8 @@ NS_SWIFT_UI_ACTOR NS_SWIFT_NAME(PlaybackZoomingBehavior)
 
 @interface AVPlayerViewController (AVKitPrivate)
 
-- (void)addBehavior:(id<AVKitPrivatePlaybackZoomingBehavior>)behavior;
-- (void)removeBehavior:(id<AVKitPrivatePlaybackZoomingBehavior>)behavior;
+- (void)addBehavior:(id<AVKitPrivatePlaybackZoomingBehavior>)behavior NS_SWIFT_NAME(addBehavior(_:));
+- (void)removeBehavior:(id<AVKitPrivatePlaybackZoomingBehavior>)behavior NS_SWIFT_NAME(removeBehavior(_:));
 
 @end
 
