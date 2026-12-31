@@ -7,6 +7,7 @@ Swift Package that exposes private declarations of Apple frameworks, so they can
 | `UIKitCorePrivate` | iOS | UIKit (UIKitCore), ChatKit and QuickLook, such as the navigation bar palette |
 | `AppKitPrivate` | macOS | AppKit, such as the classes of the toolbar view and the window tab bar |
 | `AVFoundationPrivate` | iOS, macOS | AVFoundation, such as the minimum resolution of an HLS stream |
+| `AVKitPrivate` | iOS | AVKit, such as when the playback controls appear and disappear |
 | `WebKitPrivate` | iOS, macOS | WebKit, such as the process identifiers of a web view |
 
 > [!WARNING]
@@ -32,6 +33,7 @@ targets: [
       .product(name: "UIKitCorePrivate", package: "ApplePrivateAPI", condition: .when(platforms: [.iOS])),
       .product(name: "AppKitPrivate", package: "ApplePrivateAPI", condition: .when(platforms: [.macOS])),
       .product(name: "AVFoundationPrivate", package: "ApplePrivateAPI"),
+      .product(name: "AVKitPrivate", package: "ApplePrivateAPI", condition: .when(platforms: [.iOS])),
       .product(name: "WebKitPrivate", package: "ApplePrivateAPI"),
     ]
   ),
