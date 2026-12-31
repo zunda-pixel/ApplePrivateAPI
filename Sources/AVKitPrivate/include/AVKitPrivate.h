@@ -24,6 +24,34 @@ NS_SWIFT_UI_ACTOR NS_SWIFT_NAME(PlaybackControlsVisibilityDelegate)
 
 @end
 
+/// ズームの状態。
+NS_SWIFT_UI_ACTOR NS_SWIFT_NAME(PlaybackZoomingContext)
+@protocol AVKitPrivatePlaybackZoomingContext <NSObject>
+
+/// 映像を拡大するスクロールビュー。プレーヤーの view を読み込むまでは nil。
+@property (nonatomic, readonly, nullable) UIScrollView *contentZoomingView;
+
+@end
+
+/// AVPlayerViewController に足すと、ピンチとダブルタップで映像を拡大し、拡大した映像を動かせる。
+NS_SWIFT_UI_ACTOR NS_SWIFT_NAME(PlaybackZoomingBehavior)
+@protocol AVKitPrivatePlaybackZoomingBehavior <NSObject>
+
+/// プレーヤーに足すまでは nil。
+@property (nonatomic, readonly, weak, nullable) id<AVKitPrivatePlaybackZoomingContext> behaviorContext;
+
+@end
+
+@interface AVPlayerViewController (AVKitPrivate)
+
+- (void)addBehavior:(id<AVKitPrivatePlaybackZoomingBehavior>)behavior;
+- (void)removeBehavior:(id<AVKitPrivatePlaybackZoomingBehavior>)behavior;
+
+@end
+
+FOUNDATION_EXPORT id<AVKitPrivatePlaybackZoomingBehavior> _Nullable AVKitPrivatePlaybackZoomingBehaviorCreate(void)
+    NS_SWIFT_UI_ACTOR NS_SWIFT_NAME(makePlaybackZoomingBehavior());
+
 NS_ASSUME_NONNULL_END
 
 #endif
