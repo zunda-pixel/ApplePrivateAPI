@@ -20,3 +20,4 @@
 #import "Preview.h"
 #import "SwipeDownTracker.h"
 #import "UIBlurEffect.h"
+#import "UIRefreshControl.h"
