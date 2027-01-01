@@ -10,11 +10,6 @@ NS_ASSUME_NONNULL_BEGIN
 
 @end
 
-/// Returns the native title control currently hosted by the given navigation bar.
-UIKIT_EXTERN UIView * _Nullable UIKitCorePrivateNavigationBarTitleControl(
-  UINavigationBar *navigationBar)
-  NS_SWIFT_NAME(navigationBarTitleControl(in:));
-
 @interface UINavigationController (UIKitCorePrivateScrollObservation)
 
 /// Whether the navigation controller observes the content scroll view of its top view controller, to update its navigation

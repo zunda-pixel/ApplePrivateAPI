@@ -11,7 +11,7 @@ NS_ASSUME_NONNULL_BEGIN
 /// It follows the finger downwards. Upwards it resists, and never finishes the dismissal.
 // The runtime class is QLSwipeDownTracker, in QuickLook. It returns the same values as PXSwipeDownTracker of Photos.
 NS_SWIFT_NAME(SwipeDownTracker) NS_SWIFT_UI_ACTOR
-@protocol UIKitCorePrivateSwipeDownTracker <NSObject>
+@protocol QuickLookPrivateSwipeDownTracker <NSObject>
 
 - (void)startTrackingCenter:(CGPoint)center
                      bounds:(CGRect)bounds
@@ -31,7 +31,7 @@ NS_SWIFT_NAME(SwipeDownTracker) NS_SWIFT_UI_ACTOR
 
 @end
 
-UIKIT_EXTERN id<UIKitCorePrivateSwipeDownTracker> _Nullable UIKitCorePrivateSwipeDownTrackerCreate(void)
+UIKIT_EXTERN id<QuickLookPrivateSwipeDownTracker> _Nullable QuickLookPrivateSwipeDownTrackerCreate(void)
   NS_SWIFT_NAME(makeSwipeDownTracker()) NS_SWIFT_UI_ACTOR;
 
 NS_ASSUME_NONNULL_END

@@ -10,6 +10,14 @@ let package = Package(
       targets: ["UIKitCorePrivate"]
     ),
     .library(
+      name: "ChatKitPrivate",
+      targets: ["ChatKitPrivate"]
+    ),
+    .library(
+      name: "QuickLookPrivate",
+      targets: ["QuickLookPrivate"]
+    ),
+    .library(
       name: "AppKitPrivate",
       targets: ["AppKitPrivate"]
     ),
@@ -33,6 +41,12 @@ let package = Package(
   targets: [
     .target(
       name: "UIKitCorePrivate"
+    ),
+    .target(
+      name: "ChatKitPrivate"
+    ),
+    .target(
+      name: "QuickLookPrivate"
     ),
     .target(
       name: "AppKitPrivate"
