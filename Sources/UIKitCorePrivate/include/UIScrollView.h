@@ -19,6 +19,10 @@ NS_ASSUME_NONNULL_BEGIN
 animationAdjustsForContentOffsetDelta:(BOOL)adjustsForContentOffsetDelta
                 animation:(nullable CAAnimation *)animation;
 
+/// 先頭より上まで引いている間 (指が触れているか、戻っている途中) に、`contentSize` が変わっても位置を先頭へ直さない。既定は NO で、引いている間も直す。
+/// 触っていないとき、先頭より下や末尾より下にいるときは、YES でもこれまでどおり直す。
+@property (nonatomic, getter=_skipsContentOffsetAdjustmentsIfScrolling, setter=_setSkipsContentOffsetAdjustmentsIfScrolling:) BOOL _skipsContentOffsetAdjustmentsIfScrolling NS_SWIFT_NAME(skipsContentOffsetAdjustmentsIfScrolling);
+
 @end
 
 NS_ASSUME_NONNULL_END
