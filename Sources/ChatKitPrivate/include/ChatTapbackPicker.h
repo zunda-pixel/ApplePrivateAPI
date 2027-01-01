@@ -1,5 +1,5 @@
-#ifndef UIKitCorePrivateChatTapbackPicker_h
-#define UIKitCorePrivateChatTapbackPicker_h
+#ifndef ChatKitPrivateChatTapbackPicker_h
+#define ChatKitPrivateChatTapbackPicker_h
 
 #import <UIKit/UIKit.h>
 
@@ -7,7 +7,7 @@ NS_ASSUME_NONNULL_BEGIN
 
 /// A message as the Tapback picker is given it: its text and its side.
 NS_SWIFT_NAME(ChatTapbackMessage)
-@interface UIKitCorePrivateChatTapbackMessage : NSObject
+@interface ChatKitPrivateTapbackMessage : NSObject
 @property (nonatomic, readonly, copy) NSString *text;
 @property (nonatomic, readonly) BOOL isFromMe;
 /// The emoji of the reactions on the message. For the message that the picker is for, leave out the reactions of
@@ -39,8 +39,8 @@ NS_SWIFT_NAME(ChatTapbackMessage)
 /// ChatKit is given the text and the side of each message, in this process: no sender, no identifier of the real
 /// message and no attachments. Stickers and Genmoji are turned off.
 /// Returns nil when ChatKit does not have the classes (checked on iOS 27.3).
-UIKIT_EXTERN UIView * _Nullable UIKitCorePrivateChatTapbackPickerCreate(
-  CGRect layoutBounds, NSArray<UIKitCorePrivateChatTapbackMessage *> *messages, NSInteger messageIndex,
+UIKIT_EXTERN UIView * _Nullable ChatKitPrivateTapbackPickerCreate(
+  CGRect layoutBounds, NSArray<ChatKitPrivateTapbackMessage *> *messages, NSInteger messageIndex,
   NSArray<NSString *> *ownReactions,
   void (^onEmoji)(NSString *emoji),
   void (^onEmojiInputChange)(BOOL isActive),
@@ -49,18 +49,18 @@ UIKIT_EXTERN UIView * _Nullable UIKitCorePrivateChatTapbackPickerCreate(
   NS_SWIFT_NAME(makeChatTapbackPicker(layoutBounds:messages:messageIndex:ownReactions:onEmoji:onEmojiInputChange:onDismissRequest:));
 
 /// A view for ChatKit's pile of the Tapbacks on a balloon, as Messages shows it at the top corner of the balloon.
-/// It is empty until `UIKitCorePrivateChatTapbackPileConfigure`. It does not take touches.
-UIKIT_EXTERN UIView *UIKitCorePrivateChatTapbackPileCreate(void)
+/// It is empty until `ChatKitPrivateTapbackPileConfigure`. It does not take touches.
+UIKIT_EXTERN UIView *ChatKitPrivateTapbackPileCreate(void)
   NS_SWIFT_UI_ACTOR NS_SWIFT_NAME(makeChatTapbackPile());
 
 /// Shows `reactions` (the emoji of the reactions of other people, one for each person) and `ownReactions` (those
-/// of the user) in a pile made by `UIKitCorePrivateChatTapbackPileCreate`. `isFromMe` is the side of the message
+/// of the user) in a pile made by `ChatKitPrivateTapbackPileCreate`. `isFromMe` is the side of the message
 /// they are on, `width` the width of the transcript, and `gradientReference` the view that the gradient of the
-/// balloons spans (`UIKitCorePrivateChatGradientReferenceCreate`).
+/// balloons spans (`ChatKitPrivateGradientReferenceCreate`).
 /// After this the view answers `sizeThatFits:` and `intrinsicContentSize` with the size of the pile; with no
 /// reactions the pile is empty and its size is zero.
 /// Returns NO when ChatKit does not have the classes (checked on iOS 27.3): the pile is then empty.
-UIKIT_EXTERN BOOL UIKitCorePrivateChatTapbackPileConfigure(
+UIKIT_EXTERN BOOL ChatKitPrivateTapbackPileConfigure(
   UIView *pile, NSArray<NSString *> *reactions, NSArray<NSString *> *ownReactions, BOOL isFromMe, CGFloat width,
   UIView * _Nullable gradientReference
 ) NS_SWIFT_UI_ACTOR NS_SWIFT_NAME(configureChatTapbackPile(_:reactions:ownReactions:isFromMe:width:gradientReference:));
@@ -69,7 +69,7 @@ UIKIT_EXTERN BOOL UIKitCorePrivateChatTapbackPileConfigure(
 /// top of the balloon: it is negative, since the pile is partly above the balloon. `horizontal` is how far the pile
 /// goes past the outer edge of the balloon: the trailing edge of a received message and the leading edge of a
 /// sent one. Zero when ChatKit does not have the values.
-UIKIT_EXTERN UIOffset UIKitCorePrivateChatTapbackPilePlacement(void)
+UIKIT_EXTERN UIOffset ChatKitPrivateTapbackPilePlacement(void)
   NS_SWIFT_UI_ACTOR NS_SWIFT_NAME(chatTapbackPilePlacement());
 
 /// ChatKit's full-screen Tapback picker: what Messages shows when a Tapback on a balloon is tapped. It dims the
@@ -78,7 +78,7 @@ UIKIT_EXTERN UIOffset UIKitCorePrivateChatTapbackPilePlacement(void)
 ///
 /// Add the returned view controller as a child of the view controller of the transcript, with its view covering
 /// the transcript. The overlay starts its animation when its view appears.
-/// `pile` is the pile of Tapbacks on the balloon of the message (`UIKitCorePrivateChatTapbackPileCreate`), in the
+/// `pile` is the pile of Tapbacks on the balloon of the message (`ChatKitPrivateTapbackPileCreate`), in the
 /// transcript: ChatKit grows the picker out of it and hides it while the picker is shown. Without one the picker
 /// just appears.
 /// `balloon` is a copy of the balloon of the message for the overlay to show: the overlay puts it in its own view
@@ -87,16 +87,16 @@ UIKIT_EXTERN UIOffset UIKitCorePrivateChatTapbackPilePlacement(void)
 /// `onBalloonHiddenChange` is called with YES when the overlay has put `balloon` over the balloon of the message
 /// and the caller should hide its own, and with NO when the caller should show it again.
 ///
-/// `messages`, `messageIndex`, `ownReactions`, `onEmoji` and `onEmojiInputChange` are as in `UIKitCorePrivateChatTapbackPickerCreate`. After
+/// `messages`, `messageIndex`, `ownReactions`, `onEmoji` and `onEmojiInputChange` are as in `ChatKitPrivateTapbackPickerCreate`. After
 /// `onEmoji` the overlay closes itself.
 /// `onDismiss` is called once, when the overlay has finished closing: after a reaction was chosen, after a tap
-/// outside the picker, or after `UIKitCorePrivateChatTapbackOverlayDismiss`. Remove the view controller there.
+/// outside the picker, or after `ChatKitPrivateTapbackOverlayDismiss`. Remove the view controller there.
 ///
 /// Who reacted is not shown. Stickers and Genmoji are turned off.
 /// Returns nil when ChatKit does not have the classes (checked on iOS 27.3).
-UIKIT_EXTERN UIViewController * _Nullable UIKitCorePrivateChatTapbackOverlayCreate(
+UIKIT_EXTERN UIViewController * _Nullable ChatKitPrivateTapbackOverlayCreate(
   UIView *balloon, UIView * _Nullable pile, CGFloat width, CGRect (^balloonFrame)(UIView *container),
-  NSArray<UIKitCorePrivateChatTapbackMessage *> *messages, NSInteger messageIndex, NSArray<NSString *> *ownReactions,
+  NSArray<ChatKitPrivateTapbackMessage *> *messages, NSInteger messageIndex, NSArray<NSString *> *ownReactions,
   void (^onEmoji)(NSString *emoji),
   void (^onEmojiInputChange)(BOOL isActive),
   void (^onBalloonHiddenChange)(BOOL isHidden),
@@ -104,9 +104,9 @@ UIKIT_EXTERN UIViewController * _Nullable UIKitCorePrivateChatTapbackOverlayCrea
 ) NS_SWIFT_UI_ACTOR
   NS_SWIFT_NAME(makeChatTapbackOverlay(balloon:pile:width:balloonFrame:messages:messageIndex:ownReactions:onEmoji:onEmojiInputChange:onBalloonHiddenChange:onDismiss:));
 
-/// Closes an overlay made by `UIKitCorePrivateChatTapbackOverlayCreate`. `onDismiss` is called when it has closed:
+/// Closes an overlay made by `ChatKitPrivateTapbackOverlayCreate`. `onDismiss` is called when it has closed:
 /// before this returns when `animated` is NO.
-UIKIT_EXTERN void UIKitCorePrivateChatTapbackOverlayDismiss(UIViewController *overlay, BOOL animated)
+UIKIT_EXTERN void ChatKitPrivateTapbackOverlayDismiss(UIViewController *overlay, BOOL animated)
   NS_SWIFT_UI_ACTOR NS_SWIFT_NAME(dismissChatTapbackOverlay(_:animated:));
 
 NS_ASSUME_NONNULL_END

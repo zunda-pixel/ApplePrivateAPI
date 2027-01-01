@@ -4,7 +4,9 @@ Swift Package that exposes private declarations of Apple frameworks, so they can
 
 | Module | Platform | What it exposes |
 | --- | --- | --- |
-| `UIKitCorePrivate` | iOS | UIKit (UIKitCore), ChatKit and QuickLook, such as the navigation bar palette |
+| `UIKitCorePrivate` | iOS | UIKit (UIKitCore), such as the navigation bar palette |
+| `ChatKitPrivate` | iOS | ChatKit, such as the message balloons and the Tapback picker of Messages |
+| `QuickLookPrivate` | iOS | QuickLook, such as the tracker for swiping an image down to close it |
 | `AppKitPrivate` | macOS | AppKit, such as the classes of the toolbar view and the window tab bar |
 | `AVFoundationPrivate` | iOS, macOS | AVFoundation, such as the minimum resolution of an HLS stream |
 | `AVKitPrivate` | iOS | AVKit, such as when the playback controls appear and disappear, and zooming the video |
@@ -31,6 +33,8 @@ targets: [
     name: "YourTarget",
     dependencies: [
       .product(name: "UIKitCorePrivate", package: "ApplePrivateAPI", condition: .when(platforms: [.iOS])),
+      .product(name: "ChatKitPrivate", package: "ApplePrivateAPI", condition: .when(platforms: [.iOS])),
+      .product(name: "QuickLookPrivate", package: "ApplePrivateAPI", condition: .when(platforms: [.iOS])),
       .product(name: "AppKitPrivate", package: "ApplePrivateAPI", condition: .when(platforms: [.macOS])),
       .product(name: "AVFoundationPrivate", package: "ApplePrivateAPI"),
       .product(name: "AVKitPrivate", package: "ApplePrivateAPI", condition: .when(platforms: [.iOS])),
