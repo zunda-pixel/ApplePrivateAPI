@@ -589,6 +589,19 @@ static UIView *UIKitCorePrivateChatTapbackSelectionMarkerCreate(NSArray<NSString
 
 static void UIKitCorePrivateChatTapbackAnimationTimerKeepRunning(void);
 
+@protocol UIKitCorePrivateChatServiceSetting <NSObject>
+- (void)setService:(NSString *)service;
+@end
+
+// Gives a message the service of iMessage. On a device ChatKit takes a message without a service for an SMS, and
+// shows what the user sent, and the Tapback the user has selected, in green. In the Simulator it shows every
+// service in blue (checked on iOS 27.3).
+static void UIKitCorePrivateChatMessageSetService(id message) {
+  if ([message respondsToSelector:@selector(setService:)]) {
+    [(id<UIKitCorePrivateChatServiceSetting>)message setService:@"iMessage"];
+  }
+}
+
 // The item of a message as ChatKit has it, made from its text and its side alone: the message has no sender, no
 // identifier of the real message and no attachments.
 static id UIKitCorePrivateChatTextItemCreate(NSAttributedString *text, BOOL isFromMe, CGFloat width, Class itemClass);
@@ -613,6 +626,7 @@ static id UIKitCorePrivateChatTextItemCreate(NSAttributedString *text, BOOL isFr
   id item = [(id<UIKitCorePrivateChatTapbackItemInitializing>)[messageClass alloc]
     initWithSender:nil time:NSDate.date body:text attributes:nil fileTransferGUIDs:@[]
     flags:isFromMe ? 1 << 2 : 0 error:nil guid:NSUUID.UUID.UUIDString threadIdentifier:nil];
+  UIKitCorePrivateChatMessageSetService(item);
   id part = [(id<UIKitCorePrivateChatTapbackItemInitializing>)[partClass alloc]
     _initWithItem:item text:text translationSecondaryText:nil index:0
     messagePartRange:NSMakeRange(0, text.length) subject:nil isShowingEditHistory:NO showTranslationAlternateText:NO];
@@ -793,6 +807,7 @@ static id<UIKitCorePrivateChatTapbackPileBuilding> UIKitCorePrivateChatTapbackPi
       flags:mine ? 1 << 2 : 0 error:nil guid:NSUUID.UUID.UUIDString
       associatedMessageGUID:parent associatedMessageType:type associatedMessageRange:NSMakeRange(0, 1)
       associatedMessageEmoji:classic == NSNotFound ? emoji[i] : nil messageSummaryInfo:nil threadIdentifier:nil];
+    UIKitCorePrivateChatMessageSetService(message);
     id tapback = classic == NSNotFound
       ? [(id<UIKitCorePrivateChatTapbackInitializing>)[emojiClass alloc] initWithEmoji:emoji[i] isRemoved:NO]
       : [(id<UIKitCorePrivateChatTapbackInitializing>)[classicClass alloc] initWithAssociatedMessageType:type];
