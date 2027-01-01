@@ -20,7 +20,7 @@ NS_SWIFT_NAME(ChatTapbackMessage)
 
 /// ChatKit's Tapback picker, as the accessory view that Messages attaches to the context menu of a balloon.
 /// Return it from `contextMenuInteraction(_:accessoriesForMenuWith:)` of an interaction made by
-/// `makeContextMenuInteractionWithAccessories(delegate:)`: UIKit and ChatKit then place it above the preview,
+/// `makeContextMenuInteractionWithAccessories(delegate:)`, both in UIKitCorePrivate: UIKit and ChatKit then place it above the preview,
 /// with its tail at the top corner of the balloon (the side of the message picks the corner).
 ///
 /// `messages` are the messages of the transcript around the one that the picker is for, oldest first, and

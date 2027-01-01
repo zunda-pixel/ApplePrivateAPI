@@ -1,6 +1,5 @@
 #import "UIKitCorePrivate.h"
 #import <objc/runtime.h>
-#import <objc/message.h>
 
 // App Store Connect rejects an app whose binary has the name of a non-public class (ITMS-90338), as a class
 // reference or as a string, even as a part of a longer string. Classes are looked up at runtime by a name that
