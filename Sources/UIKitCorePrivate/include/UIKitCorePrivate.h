@@ -6,6 +6,7 @@
 #import "_UIScrollAwayInteraction.h"
 #import "UIScrollView.h"
 #import "UIViewGlass.h"
+#import "UIViewSafeArea.h"
 #import "UISplitViewController.h"
 #import "UIControl.h"
 #import "UIButton.h"
